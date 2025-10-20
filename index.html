@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: rgba(211, 211, 211, 0.367);
+        display: flex;
+        justify-content: center;
+      }
+      button {
+        padding: 0px 20px;
+        font-size: 16px;
+        cursor: pointer;
+        background-color: #efefef;
+        border: none;
+        border-radius: 5px;
+        height: 40px;
+      }
+      button:hover {
+        background-color: #dbd9d9fd;
+      }
+      h1 {
+        font-size: 28px;
+        color: #b22222;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      section {
+        height: 200px;
+        width: 400px;
+        border-radius: 5px;
+        box-shadow: 0 0 40px lightgray, 0 0 80px lightgray, 0 0 120px lightgray;
+        overflow: hidden;
+      }
+      main {
+        display: flex;
+        justify-content: space-between;
+        height: 38%;
+        align-items: center;
+        background-color: #79b8ff;
+        padding: 0px 7%;
+      }
+      div {
+        height: 62%;
+        background-color: white;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: 6%;
+        justify-content: center;
+        color: #2962b8;
+      }
+      @media (max-width: 450px) {
+        section {
+          width: 300px;
+          height: 170px;
+        }
+        h1,
+        h2 {
+          font-size: 22px;
+        }
+        button {
+          font-size: 13px;
+          padding: 0px 15px;
+          height: 35px;
+        }
+        body {
+          align-items: center;
+          height: 50vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <main>
+        <button onclick="show()">Log In</button>
+        <button onclick="Delete()">Delete</button>
+        <button onclick="change()">Change</button>
+      </main>
+
+      <div>
+        <h1 id="h1">Ready to be deleted</h1>
+        <h2 id="name"></h2>
+      </div>
+    </section>
+  </body>
+</html>
+
+<script>
+  function show() {
+    alert("Login Successful");
+  }
+
+  function Delete() {
+    let Confirm = confirm("Are you sure you want to delete");
+    if (Confirm) {
+      let deleted = document.getElementById("h1");
+      deleted = deleted.style.display = "none";
+    } else {
+      deleted = deleted.style.display = "block";
+    }
+  }
+
+  let name = document.getElementById("name");
+  let admin = "Admin";
+  name.innerHTML = `Welcome ${admin}`;
+
+  function change() {
+    let promptResult = prompt("Change your name", admin).trim();
+    console.log(promptResult);
+    if (
+      promptResult.toLowerCase().trim() === admin.toLowerCase() ||
+      !promptResult
+    ) {
+      alert("Please input a name");
+    } else {
+      alert("Name Changed Successfully");
+      admin =
+        promptResult[0].toUpperCase() + promptResult.slice(1).toLowerCase();
+      name.innerHTML = `Welcome ${admin}`;
+    }
+  }
+</script>
